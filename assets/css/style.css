@@ -1,0 +1,268 @@
+/*
+ * Estilos CSS para o Site Romântico Interativo
+ *
+ * Este arquivo controla a aparência visual do site, incluindo cores,
+ * tamanhos de fonte, posicionamento e animações.
+ *
+ * AUTOR: [Wilson/@codebywil - WFSB]
+ * DATA: [02-07-2025]
+ */
+
+/* ----------------------------------------------------- */
+/* ESTILOS GLOBAIS E DE FUNDO */
+/* ----------------------------------------------------- */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  /* Cor de fundo preta sólida para destacar os elementos brilhantes */
+  background: #000000;
+  /* Esconde qualquer conteúdo que possa transbordar da tela */
+  overflow: hidden;
+  /* Fonte padrão para todo o site, com uma vibe mais clássica e romântica */
+  font-family: 'Georgia', serif;
+  /* Garante que o body ocupe 100% da altura da viewport */
+  height: 100vh;
+  /* Otimiza a interação de toque para dispositivos móveis */
+  touch-action: manipulation;
+  /* Define o cursor padrão do mouse */
+  cursor: default;
+}
+
+/* ----------------------------------------------------- */
+/* ESTILOS DO TEXTO PRINCIPAL ("Clique aqui ❤") */
+/* ----------------------------------------------------- */
+
+/* Efeito de brilho aplicado a elementos com a classe 'glowing-text' */
+.glowing-text {
+  /* Duas sombras com diferentes opacidades e raios para um brilho mais suave e intenso */
+  filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.8)) drop-shadow(0 0 20px rgba(255, 105, 180, 0.6));
+}
+
+#mainText {
+  position: absolute;
+  /* Centraliza o texto na vertical e horizontal */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* Cor do texto principal: rosa bem claro, quase branco */
+  color: #fff0f5;
+  /* Tamanho da fonte para destaque */
+  font-size: 64px;
+  font-weight: bold;
+  /* Garante que o texto fique acima de outros elementos de fundo */
+  z-index: 10;
+  text-align: center;
+  /* Animação de pulso com brilho contínuo */
+  animation: pulseGlow 2s infinite ease-in-out;
+  /* Indica que o elemento é clicável */
+  cursor: pointer;
+  /* Sombra sutil no texto para dar profundidade */
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Animação de pulso e brilho para o texto principal */
+@keyframes pulseGlow {
+  0% { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.8)); }
+  50% { transform: translate(-50%, -50%) scale(1.05); filter: drop-shadow(0 0 15px rgba(255, 105, 180, 1)) drop-shadow(0 0 30px rgba(255, 105, 180, 0.7)); }
+  100% { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.8)); }
+}
+
+/* ----------------------------------------------------- */
+/* ESTILOS DA MENSAGEM DE INSTRUÇÃO ("Aperte em qualquer lugar...") */
+/* ----------------------------------------------------- */
+
+#interactionMessage {
+  position: absolute;
+  /* Posiciona abaixo do texto principal */
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff; /* Cor branca para a mensagem */
+  font-size: 38px;
+  font-style: italic; /* Texto em itálico */
+  opacity: 0; /* Começa invisível, será animado pelo JS */
+  transition: opacity 0.8s ease-out; /* Transição suave para aparecer e desaparecer */
+  z-index: 11; /* Garante que fique acima de outros elementos */
+  pointer-events: none; /* Impede que a mensagem bloqueie cliques em outros elementos */
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.4); /* Sombra sutil no texto */
+  text-align: center; /* Centraliza o texto, útil para múltiplas linhas em telas pequenas */
+  padding: 0 10px; /* Pequeno espaçamento lateral para evitar que o texto encoste nas bordas */
+}
+
+/* ----------------------------------------------------- */
+/* ESTILOS DO CANVAS DE PARTÍCULAS (Brilhos de clique no texto principal) */
+/* ----------------------------------------------------- */
+
+#interactiveParticles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Fica em uma camada acima do fundo, mas abaixo dos textos principais */
+  z-index: 1;
+}
+
+/* ----------------------------------------------------- */
+/* ESTILOS DAS PARTÍCULAS CINTILANTES DE FUNDO */
+/* ----------------------------------------------------- */
+
+.sparkle-particle {
+    position: absolute;
+    /* Cor branca suave e translúcida para o brilho */
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 50%; /* Transforma o elemento em um círculo */
+    /* Animação de cintilar contínua, com variação de escala e opacidade */
+    animation: twinkle 5s infinite ease-in-out forwards;
+    /* Fica bem no fundo, abaixo de todos os outros elementos dinâmicos */
+    z-index: 0;
+    opacity: 0; /* Começa invisível e aparece com a animação */
+}
+
+/* Animação para as partículas cintilantes */
+@keyframes twinkle {
+    0% { opacity: 0; transform: scale(0.5); }
+    20% { opacity: 0.8; transform: scale(1.2); }
+    40% { opacity: 0.3; transform: scale(0.8); }
+    60% { opacity: 0.6; transform: scale(1.1); }
+    80% { opacity: 0.1; transform: scale(0.6); }
+    100% { opacity: 0; transform: scale(0.5); }
+}
+
+/* ----------------------------------------------------- */
+/* ESTILOS DOS CORAÇÕES FLUTUANTES DE FUNDO */
+/* ----------------------------------------------------- */
+
+.background-floating-heart {
+  position: absolute;
+  /* Cor rosa quente para os corações */
+  color: #ff69b4;
+  font-size: 24px;
+  /* Animação para subir, crescer e desaparecer */
+  animation: floatUp 8s infinite ease-in forwards;
+  pointer-events: none; /* Ignora cliques/toques */
+  user-select: none; /* Impede seleção de texto */
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2); /* Sombra para dar profundidade */
+}
+
+/* Animação para os corações flutuantes de fundo */
+@keyframes floatUp {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(var(--float-offset)) scale(1.5); opacity: 0; } /* Sobe, cresce um pouco e some */
+}
+
+/* ----------------------------------------------------- */
+/* ESTILOS DOS ELOGIOS QUE SOBEM AO CLICAR/TOCAR (EFEITO PRINCIPAL) */
+/* ----------------------------------------------------- */
+
+.click-effect-word {
+    position: absolute;
+    /* Cor dourada para os elogios para destacá-los no fundo preto */
+    color: #FFD700;
+    font-size: 28px;
+    font-weight: bold;
+    opacity: 0; /* Começa invisível */
+    pointer-events: none; /* Não interfere com cliques/toques */
+    user-select: none; /* Impede seleção de texto */
+    /* Animação de subir e desaparecer */
+    animation: clickFloatUp 2.5s ease-out forwards;
+    /* Sombra mais escura para um melhor contraste no fundo preto */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+    /* Garante que a palavra não quebre linha */
+    white-space: nowrap;
+}
+
+/* Animação para os elogios que sobem ao clicar/tocar */
+@keyframes clickFloatUp {
+    0% { transform: translateY(0) scale(0.8); opacity: 0.8; }
+    100% { transform: translateY(-150px) scale(1.5); opacity: 0; } /* Sobe 150px e some */
+}
+
+/* ----------------------------------------------------- */
+/* ESTILOS DO TEXTO DE FUNDO ("CHUVA" de mensagens românticas) */
+/* ----------------------------------------------------- */
+
+.background-text-rain {
+    position: absolute;
+    top: -50px; /* Começa acima da tela */
+    /* Cor branca bem transparente para ser discreto no fundo */
+    color: rgba(255, 255, 255, 0.08);
+    /* Animação de queda contínua */
+    animation: fall linear infinite;
+    font-size: 22px;
+    pointer-events: none; /* Não interfere com cliques/toques */
+    user-select: none; /* Impede seleção de texto */
+    white-space: nowrap; /* Garante que o texto não quebre linha */
+    /* REMOVIDO: Nenhuma rotação, o texto cai reto */
+}
+
+/* Animação de queda para os textos de fundo */
+@keyframes fall {
+    to {
+        transform: translateY(110vh); /* Move para baixo até sair da tela */
+        opacity: 0; /* Some ao final da queda */
+    }
+}
+
+/* ----------------------------------------------------- */
+/* MEDIA QUERIES PARA RESPONSIVIDADE */
+/* Ajuste esses valores e tamanhos de fonte para otimizar
+ * a experiência em diferentes dispositivos (celulares, tablets, etc.).
+ */
+/* ----------------------------------------------------- */
+
+/* Para telas menores que 768px (tablets em modo retrato, celulares maiores) */
+@media screen and (max-width: 768px) {
+  #mainText {
+    font-size: 48px; /* Reduz o tamanho do texto principal */
+  }
+
+  #interactionMessage {
+    font-size: 28px; /* Reduz o tamanho da mensagem de instrução */
+  }
+
+  .click-effect-word {
+    font-size: 22px; /* Reduz o tamanho dos elogios que sobem */
+  }
+
+  .background-floating-heart {
+    font-size: 18px; /* Reduz o tamanho dos corações de fundo */
+  }
+
+  .sparkle-particle {
+    width: 6px; /* Ajusta o tamanho das partículas de brilho */
+    height: 6px;
+  }
+
+  .background-text-rain {
+    font-size: 18px; /* Reduz o tamanho dos textos de fundo */
+  }
+}
+
+/* Para telas menores que 480px (a maioria dos celulares) */
+@media screen and (max-width: 480px) {
+  #mainText {
+    font-size: 36px; /* Reduz ainda mais o tamanho do texto principal */
+  }
+
+  #interactionMessage {
+    font-size: 20px; /* Reduz ainda mais a mensagem de instrução */
+    line-height: 1.4; /* Melhora a legibilidade em várias linhas */
+  }
+
+  .click-effect-word {
+    font-size: 18px; /* Reduz ainda mais o tamanho dos elogios que sobem */
+  }
+
+  .background-floating-heart {
+    font-size: 14px; /* Reduz o tamanho dos corações de fundo */
+  }
+
+  .sparkle-particle {
+    width: 4px; /* Ajusta ainda mais o tamanho das partículas de brilho */
+    height: 4px;
+  }
+
+  .background-text-rain {
+    font-size: 16px; /* Reduz o tamanho dos textos de fundo */
+  }
+}
