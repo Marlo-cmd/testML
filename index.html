@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Te amo, Meu Amor!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    #playerControls {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50px;
+      padding: 10px 20px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-family: sans-serif;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+    }
+    #playerControls button {
+      background: #ff4d6d;
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    #playerControls button:hover {
+      background: #ff1e4d;
+    }
+  </style>
+</head>
+<body>
+  <audio id="backgroundMusic" src="assets/audio/girles.mp3" loop></audio>
+
+  <div id="mainText" class="glowing-text">Clique aqui❤</div>
+  <div id="interactionMessage">Aperte em qualquer lugar da tela, vai ter o que eu penso de voce</div>
+
+  <canvas id="interactiveParticles"></canvas>
+  <div id="clickEffectContainer"></div>
+  <div id="backgroundHeartContainer"></div>
+
+  <!-- Player -->
+  <div id="playerControls">
+    <button id="playBtn">▶ Play</button>
+    <button id="pauseBtn">⏸ Pause</button>
+  </div>
+
+  <script src="assets/js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const audio = document.getElementById("backgroundMusic");
+      const playBtn = document.getElementById("playBtn");
+      const pauseBtn = document.getElementById("pauseBtn");
+
+      audio.volume = 0; // começa mudo
+
+      function fadeIn() {
+        let targetVolume = 0.2;
+        let fadeInterval = setInterval(() => {
+          if (audio.volume < targetVolume) {
+            audio.volume = Math.min(audio.volume + 0.01, targetVolume);
+          } else {
+            clearInterval(fadeInterval);
+          }
+        }, 100);
+      }
+
+      playBtn.addEventListener("click", () => {
+        audio.play();
+        fadeIn();
+      });
+
+      pauseBtn.addEventListener("click", () => {
+        audio.pause();
+      });
+    });
+  </script>
+</body>
+</html>
